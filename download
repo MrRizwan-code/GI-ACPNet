@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.pt
+*.csv
+*.png
+*.pdf
+*.fasta
+*.lock
+graph_shards/
