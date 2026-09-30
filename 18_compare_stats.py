@@ -1,47 +1,45 @@
 """
 ========================================================================
-GI-ACPNet — Step 18: DeLong + Holm  (PATCHED VARIANCE BRANCH)
+GI-ACPNet - Step 18: DeLong + Holm
 ========================================================================
 Pairwise DeLong tests between GI-ACPNet and every baseline, corrected
 for multiple comparisons with Holm-Bonferroni.
 
-*** BUG 1 — THE SILENT-FAILURE PATH. DO NOT REGRESS THIS. ***
-Both the earlier hand-written and ChatGPT-generated versions of this
-script contained:
+VARIANCE GUARD. Earlier versions of this script contained:
 
     if var <= 0:
         return ..., 1.0
 
-That reports p = 1.0 — "no significant difference" — when the variance
-computation FAILS. In the output table a fake tie is indistinguishable
-from a real one, so a broken comparison reads as a legitimate negative
-result. On a paper whose central claim is honest evaluation, that is the
-worst possible bug.
-
-The patched version RAISES:
+which reports p = 1.0, meaning "no significant difference", when the
+variance computation FAILS. In the output table a spurious tie would be
+indistinguishable from a real one, so a broken comparison would read as
+a legitimate negative result. This version raises instead:
 
     if not np.isfinite(var) or var <= 0:
         raise RuntimeError("DeLong variance non-positive or non-finite.")
 
-Verified: fires correctly on identical prediction columns.
+Verified to fire on identical prediction columns.
 
-WHAT A NULL RESULT MEANS HERE. Holm found ZERO significant differences
-across eleven baselines; the smallest raw p-values were 0.0243 (LogReg)
-and 0.0246 (BiLSTM), both becoming 0.2673 after correction. That is the
-honest finding and it is load-bearing: twelve model families span 0.018
-AUROC, so the ceiling is the DATASET, not the architecture. Do not chase
-a significant #1 — seed spread (0.026) already exceeds the gap to the
-best baseline (0.009).
+WHAT A NULL RESULT MEANS HERE. A null result, meaning no significant
+pairwise difference after Holm correction, is the expected and
+reportable outcome on this benchmark: the model families span a narrow
+AUROC range, so the ceiling is the dataset rather than the architecture.
+A point-estimate ordering is not a performance difference; the seed
+spread already exceeds the gap to the nearest baseline, so ranking
+positions must not be claimed as improvements.
 
-Also reports the clustered-vs-random split comparison when
-test_metrics_random.csv is present, quantifying how much a random split
-inflates AUROC relative to a sequence-identity-clustered split.
+If test_metrics_random.csv exists, this script also reports the
+clustered-versus-random split comparison. Note that on the reported run
+the two partitions gave essentially equal performance (AUROC 0.9206 and
+0.9123), so the manuscript makes no claim that random splitting inflated
+the score. The separately recorded leakage fraction quantifies what the
+random protocol admits, independently of its effect on the score.
 
 Inputs:  baseline_predictions.csv, baseline_metrics.csv
          (optional) test_metrics_random.csv
-Outputs: model_comparison_stats.csv, split_comparison_summary.csv,
+Outputs: model_comparison_stats.csv, inflation_summary.csv,
          plot_18_forest_ci.png/pdf, plot_18_roc_overlay.png/pdf,
-         plot_18_split_comparison.png/pdf
+         plot_18_inflation.png/pdf
 ========================================================================
 """
 import os
@@ -62,7 +60,7 @@ require("baseline_predictions.csv", "baseline_metrics.csv")
 
 # ------------------------------------------------------------- DeLong
 def _midrank(x):
-    """Midranks, handling ties — required for DeLong's structural terms."""
+    """Midranks, handling ties, required for DeLong's structural terms."""
     J = np.argsort(x)
     Z = x[J]
     N = len(x)
@@ -82,8 +80,8 @@ def _midrank(x):
 def delong_auc_cov(y_true, preds):
     """
     DeLong (1988) AUCs and covariance matrix for k correlated predictors
-    on the SAME samples — which is exactly our situation, since every
-    model is scored on the identical test set.
+    on the SAME samples, which is the case here since every model is
+    scored on the identical test set.
 
     preds: (k, n) array of scores.
     Returns (aucs [k], covariance [k, k]).
@@ -117,7 +115,7 @@ def delong_test(y_true, p1, p2):
     """
     Two-sided DeLong test. Returns (auc1, auc2, z, p).
 
-    *** PATCHED. Raises instead of returning a fake p = 1.0. ***
+    Raises instead of returning p = 1.0 when the variance is invalid.
     """
     aucs, cov = delong_auc_cov(y_true, np.vstack([p1, p2]))
     var = cov[0, 0] + cov[1, 1] - 2 * cov[0, 1]
@@ -126,10 +124,10 @@ def delong_test(y_true, p1, p2):
         raise RuntimeError(
             "DeLong variance non-positive or non-finite "
             f"(var={var!r}). This means the covariance computation failed "
-            "— most often because two prediction columns are identical or "
-            "constant. Returning p=1.0 here would report a FAKE TIE that "
-            "is indistinguishable from a real one in the results table. "
-            "Fix the inputs; do not suppress this error.")
+            ", most often because two prediction columns are identical "
+            "or constant. Returning p=1.0 here would report a spurious tie "
+            "that is indistinguishable from a real one in the results "
+            "table. Fix the inputs; do not suppress this error.")
 
     z = (aucs[0] - aucs[1]) / np.sqrt(var)
     p = 2.0 * (1.0 - stats.norm.cdf(abs(z)))
@@ -181,14 +179,14 @@ try:
 except RuntimeError:
     print("  [ok] patched variance branch raises on identical columns")
 
-# the graph-only arm corrected across ELEVEN baselines, so the multiplier on the
-# smallest p is 11: 11 x 0.0243 = 0.2673, and Holm's step-down max carries
-# that value to the second-smallest too. Checking with n=2 would give
-# 0.0486 and look like a failure, so the check uses the real n.
-_runA = [0.0243, 0.0246, 0.15, 0.28, 0.35, 0.44, 0.51, 0.58, 0.65, 0.72, 0.88]
-_hp = holm(_runA)
+# Holm correction check across ELEVEN baselines: the multiplier on the
+# smallest p is 11, so 11 x 0.0243 = 0.2673, and Holm's step-down max
+# carries that value to the second-smallest too. Checking with n=2 would
+# give 0.0486 and look like a failure, so the check uses the real n = 11.
+_p_example = [0.0243, 0.0246, 0.15, 0.28, 0.35, 0.44, 0.51, 0.58, 0.65, 0.72, 0.88]
+_hp = holm(_p_example)
 _pass = abs(_hp[0] - 0.2673) < 1e-4 and abs(_hp[1] - 0.2673) < 1e-4
-print(f"  [{'ok' if _pass else 'FAIL'}] Holm reproduces the graph-only arm exactly: "
+print(f"  [{'ok' if _pass else 'FAIL'}] Holm correction check: "
       f"(0.0243, 0.0246) over 11 comparisons -> "
       f"{_hp[0]:.4f}, {_hp[1]:.4f}  (expected 0.2673)")
 
@@ -234,10 +232,10 @@ if n_sig == 0:
     print(f"  Smallest raw p = {comp.p_raw.min():.4f} "
           f"({comp.iloc[0].baseline}) -> Holm {comp.p_holm.min():.4f}")
     print()
-    print("  This is the honest result and it SUPPORTS the paper's argument.")
-    print(f"  Claim: '{OURS} MATCHES competitive baselines.'")
-    print("  Do NOT claim it outperforms them, and do not claim it 'beats")
-    print("  N of 11 on point estimate' — that is ordering, not performance.")
+    print("  Supported statement: " + OURS + " matches the competitive")
+    print("  baselines on this benchmark. Do NOT claim that it outperforms")
+    print("  them, and do not claim it beats N of 11 on point estimate,")
+    print("  which is an ordering rather than a performance difference.")
     print("  Twelve model families spanning 0.018 AUROC is evidence that")
     print("  the ceiling is the DATASET (784 peptides), not the model.")
 else:
@@ -246,9 +244,9 @@ else:
     print("  SMALLER than these gaps. If spread exceeds the gap, the")
     print("  difference is seed noise and must not be claimed.")
 
-# ---------------------------------------- clustered vs random split
+# ------------------------------- clustered versus random split comparison
 print("\n" + "=" * 64)
-print("SPLIT COMPARISON — clustered vs random")
+print("CLUSTERED VERSUS RANDOM SPLIT COMPARISON")
 print("=" * 64)
 
 rand_p = path("test_metrics_random.csv")
@@ -267,23 +265,25 @@ if os.path.exists(rand_p) and os.path.exists(clus_p):
             if line.startswith("random_split_leak_fraction"):
                 leak = float(line.strip().split("=")[1])
 
-    print(f"  random split                 : AUROC {a_r:.4f}")
-    print(f"  CD-HIT clustered split (ours): AUROC {a_c:.4f}")
-    print(f"  difference (random - clustered): {gap:+.4f}")
+    print(f"  random split (conventional protocol)       : AUROC {a_r:.4f}")
+    print(f"  CD-HIT clustered split (this study)        : AUROC {a_c:.4f}")
+    print(f"  difference (random minus clustered)        : {gap:+.4f}")
     if leak is not None:
         print(f"  random-split test peptides with a train analogue: "
               f"{leak:.1%}")
 
     pd.DataFrame([{
         "split": "random", "auroc": a_r,
-        "split_clustered": a_c, "difference": gap,
+        "split_clustered": a_c, "inflation": gap,
         "leak_fraction": leak, "n": int(cm.iloc[0].get("n", len(y))),
-    }]).to_csv(path("split_comparison_summary.csv"), index=False)
+    }]).to_csv(path("inflation_summary.csv"), index=False)
 
     print()
-    print("  The same model scored on identical data under both splits: the")
-    print("  difference above measures how much a random split inflates AUROC")
-    print("  by admitting near-identical train/test analogues.")
+    print(f"  Summary: AUROC {a_r:.4f} under random splitting versus "
+          f"{a_c:.4f}")
+    print("  under sequence-identity clustering. Report the two values and")
+    print("  the leakage fraction; do not describe the difference as")
+    print("  inflation unless it is large relative to the seed spread.")
 
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(W_SINGLE, 2.4))
@@ -294,13 +294,13 @@ if os.path.exists(rand_p) and os.path.exists(clus_p):
                 f"{v:.3f}", ha="center", fontsize=7)
     ax.set_ylim(0.5, 1.0)
     ax.set_ylabel("test AUROC")
-    t = ax.set_title(f"Random split raises AUROC by {gap:.3f}")
+    t = ax.set_title(f"Test AUROC by split strategy (difference {gap:+.3f})")
     t.set_fontweight("bold")
     fig.tight_layout()
-    savefig(fig, "plot_18_split_comparison", caption_n=len(y))
+    savefig(fig, "plot_18_inflation", caption_n=len(y))
 else:
     print("  [skipped] test_metrics_random.csv not found.")
-    print("  To produce it, train and evaluate under a random split:")
+    print("  To produce the clustered-vs-random comparison, run:")
     print("      python 06_train.py --split random")
     print("      python 07_evaluate.py --split random")
     print("      python 18_compare_stats.py")
@@ -332,7 +332,7 @@ for lbl in ax.get_yticklabels():
     if lbl.get_text() == OURS:
         lbl.set_fontweight("bold")
 ax.set_xlabel("test AUROC (95% CI)")
-t = ax.set_title("All models overlap — no significant winner")
+t = ax.set_title("All models overlap, no significant winner")
 t.set_fontweight("bold")
 fig.tight_layout()
 savefig(fig, "plot_18_forest_ci", caption_n=len(y))
@@ -348,7 +348,7 @@ for m in models:
 ax.plot([0, 1], [0, 1], ls=":", lw=0.5, color="k")
 ax.set_xlabel("false positive rate")
 ax.set_ylabel("true positive rate")
-ax.set_title("ROC — all twelve models")
+ax.set_title("ROC: all twelve models")
 leg = ax.legend(frameon=False, loc="lower right")
 if leg.get_texts():
     leg.get_texts()[0].set_fontweight("bold")

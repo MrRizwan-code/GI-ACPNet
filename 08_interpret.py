@@ -1,38 +1,30 @@
 """
 ========================================================================
-GI-ACPNet — Step 08: attention interpretation
+GI-ACPNet - Step 08: attention interpretation
 ========================================================================
 Extracts per-residue attention from the pooling layer and computes the
-ACTIVE-minus-INACTIVE contrast per amino acid. This is the seed of the
-biological finding developed in step 20.
+ACTIVE-minus-INACTIVE contrast per amino acid. This is the descriptive
+input to the biological analysis developed in step 20.
 
-*** BUG 3 — THE OVERSTATED BIOLOGY CLAIM. DO NOT REGRESS. ***
-The original interpret script printed:
+SCOPE OF THIS SCRIPT. It prints the enrichment TABLE and warns if
+attention is near-uniform. It does NOT assert a chemical-group
+conclusion. Step 20 tests specific hypotheses with significance testing
+and FDR correction. Drawing a conclusion by eye from an uncorrected
+table is not supported.
 
-    "the model preferentially attends to CATIONIC and HYDROPHOBIC residues"
-
-while its own table showed ANIONIC aspartate highest at 2.04. The claim
-contradicted the data directly beneath it. It is removed.
-
-This script prints the TABLE and warns if attention is near-uniform. It
-does NOT assert a chemical-group conclusion. Step 20 tests specific
-hypotheses with significance testing and FDR correction; drawing the
-conclusion here, by eye, from an uncorrected table, is how the previous
-version got it backwards.
-
-WHAT SHARP vs FLAT ATTENTION MEANS. The graph-only arm gave sharp
-attention: D 2.04, R 1.54, Y 1.51, F 1.47, W 1.44, range 0.667-2.041,
-SD 0.355. The hybrid arm gave FLAT attention: range
-0.964-1.061, SD 0.03-0.05, max contrast 0.026. The mechanism is that
-attention pooling acts on the GRAPH branch only, so when a CNN branch
-carries 44% of the evidence weight the model has a second route to the
-answer and graph attention stops mattering. That is the CNN-branch claim,
-and this script is where you see it.
+WHAT SHARP VERSUS FLAT ATTENTION MEANS. The graph-only model gives
+structured attention, and the hybrid variant with an added convolutional
+branch gives nearly uniform attention (per-residue attention-weight
+standard deviation 0.204 versus 0.045; mean normalised entropy 0.959
+versus 0.996; enrichment range 0.878 versus 0.186). Attention pooling
+acts on the GRAPH branch only, so once a second readout route exists the
+graph attention channel carries less of the decision. The convolutional
+branch accounts for 15.7% of the readout weight on average across seeds.
 
 Attention weights are normalised per peptide to sum to 1, so a raw value
 depends on peptide length. Everything below uses the ENRICHMENT ratio:
-observed attention on residue type X divided by what X would get if
-attention were uniform. 1.0 means "no preference".
+observed attention on residue type X divided by what X would receive if
+attention were uniform. 1.0 means no preference.
 
 Inputs:  graphs.pt, split_clustered.csv, model_seed*.pt
 Outputs: residue_attention.csv, aa_importance.csv, aa_contrast.csv,
@@ -55,7 +47,7 @@ from _05_model_import import GIACPNet, KD, CHARGE
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--arm", choices=["graph", "hybrid"], default="graph",
-                help="which trained arm to interpret (step 23 uses hybrid)")
+                help="which trained arm to interpret (the ablation uses hybrid)")
 args = ap.parse_args()
 
 ARM_TAG = "" if args.arm == "graph" else "_hybrid"
@@ -145,14 +137,15 @@ if sd < 0.10 or rng < 0.30:
     print("\n  [!] ATTENTION IS NEAR-UNIFORM.")
     print(f"      SD {sd:.3f}, range {rng:.3f}. The model is spreading")
     print("      attention almost evenly, so residue-level interpretation")
-    print("      is NOT supported for this arm. Reference: the graph-only arm")
-    print("      had SD 0.355 and span 1.374; the hybrid arm had SD 0.03-0.05.")
+    print("      is NOT supported for this arm. Reported values: the")
+    print("      graph-only arm has enrichment range 0.878 and the hybrid")
+    print("      arm 0.186.")
     if args.arm == "graph":
         print("      Flat attention on the GRAPH arm is unexpected — check")
         print("      the depth selected in step 06. Deep stacks oversmooth.")
     else:
-        print("      Flat attention on the HYBRID arm is the EXPECTED result")
-        print("      and is exactly the CNN-branch finding.")
+        print("      Flat attention on the HYBRID arm is the expected result")
+        print("      and is the reported ablation finding.")
 else:
     print(f"\n  Attention is structured (SD {sd:.3f}). Residue-level")
     print("  interpretation is supported. Step 20 tests which contrasts")
@@ -172,7 +165,7 @@ contrast = contrast.sort_values("contrast", ascending=False)
 contrast.to_csv(path(f"aa_contrast{ARM_TAG}.csv"), index=False)
 
 print("\n" + "=" * 64)
-print("ACTIVE MINUS INACTIVE CONTRAST — seed of the biological finding")
+print("ACTIVE MINUS INACTIVE CONTRAST - input to the biological analysis")
 print("=" * 64)
 print(f"  {'aa':3s} {'active':>8s} {'inactive':>9s} {'contrast':>9s}")
 for r in contrast.head(6).itertuples():
@@ -183,20 +176,13 @@ for r in contrast.tail(6).itertuples():
 
 max_c = contrast.contrast.abs().max()
 print(f"\n  max |contrast| : {max_c:.3f}")
-print("  graph-only reference: Y +0.876 (1.055 inactive -> 1.931 active),")
-print("                   D -0.584, Q -0.354, N -0.325, E -0.204;")
-print("                   max |contrast| 0.876.")
-print("  the hybrid arm reference: max |contrast| 0.026 — 34x smaller.")
+print("  The contrast is descriptive. Which residues survive")
+print("  significance testing with FDR correction is decided in step 20.")
 
 if max_c < 0.10:
     print("\n  [!] Contrast is very weak. Do not build a biological claim")
     print("      on it. Step 20 will test significance; a null there is a")
     print("      legitimate reportable result, not a failure to be tuned away.")
-
-for aa, ref in [("Y", +0.876), ("D", -0.584)]:
-    if aa in set(contrast.aa):
-        v = float(contrast.loc[contrast.aa == aa, "contrast"].iloc[0])
-        print(f"  {aa}: observed {v:+.3f}  (graph-only reference {ref:+.3f})")
 
 # ---------------------------------------------------------------- plots
 import matplotlib.pyplot as plt
@@ -253,6 +239,6 @@ if os.path.exists(pred_p) and args.arm == "graph":
 print("\n" + "=" * 64)
 print("Step 08 complete.")
 print("  The table above is DESCRIPTIVE. No chemical-group claim is made")
-print("  here — step 20 tests it properly with Mann-Whitney + FDR.")
+print("  here; step 20 tests it with Mann-Whitney and FDR correction.")
 print("  Next: python 19_faithfulness.py")
 print("=" * 64)

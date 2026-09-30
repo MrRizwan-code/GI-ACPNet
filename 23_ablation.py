@@ -1,26 +1,22 @@
 """
 ========================================================================
-GI-ACPNet — Step 23: the CNN ablation
+GI-ACPNet — Step 23: the CNN-branch ablation
 ========================================================================
-Controlled test of whether adding a convolutional branch to the
-graph network changes accuracy or residue attention.
+This step tests a mechanistic claim: adding a convolutional branch to the
+graph model buys no accuracy while flattening residue attention.
 
-THE CLAIM: adding a convolutional branch buys no accuracy and flattens
-residue attention.
+WHY THE CLAIM IS MECHANISTIC, NOT PERFORMANCE-BASED. On this benchmark the
+model families span a narrow AUROC range and no pairwise difference is
+significant after Holm correction, so a performance ranking is not
+informative. The claim here is different: whether or not the AUROCs tie,
+adding the CNN branch does not improve discrimination and reduces the
+interpretability of the attention channel. The tie is part of the evidence.
 
-WHY IT SURVIVES THE PERFORMANCE TIE. Every performance-based claim in
-this study is bounded by the fact that twelve model families span 0.018
-AUROC and Holm finds no significant differences. This claim is different:
-it is MECHANISTIC. "The CNN branch does not help and costs interpretability"
-remains true whether the AUROCs tie or not — the tie is part of the
-evidence.
-
-WHY THE CONTROLLED COMPARISON MATTERS. Earlier exploratory runs differed
-in several ways at once (architecture, embedding dimension, binary vs
-continuous contacts, and dataset size), so any change in attention could
-not be attributed to the CNN branch specifically. The paired graph-only
-and hybrid arms here differ in ONE variable — the presence of the CNN
-branch — so this script measures its consequence in isolation.
+CONTROLLED COMPARISON. To attribute any change in attention to the CNN
+branch specifically, the graph-only and hybrid arms must differ in exactly
+one factor. Steps 05b and 06b construct the hybrid so that it differs from
+the graph-only model only by the added convolutional branch; this script
+measures the consequence.
 
 FOUR MEASUREMENTS
 
@@ -29,13 +25,12 @@ FOUR MEASUREMENTS
      branch does not help.
 
   2. ATTENTION SHARPNESS — SD, range, and normalised entropy of the
-     attention distribution in each arm. graph-only arm: SD 0.355, range
-     0.667-2.041. hybrid arm: SD 0.03-0.05, range 0.964-1.061.
+     attention distribution in each arm. Sharper (higher-SD) attention in
+     the graph-only arm indicates more selective residue weighting.
 
   3. BIOLOGICAL CONTRAST — max |active - inactive| attention contrast.
-     the graph-only arm 0.876, the hybrid arm 0.026: a 34x collapse. This is what "destroys
-     interpretability" means concretely, and it is why the mechanism and
-     the headline numbers could not previously come from the same run.
+     A larger contrast in the graph-only arm, collapsing in the hybrid,
+     is what "reduces interpretability" means concretely.
 
   4. BRANCH LESION — zero out the CNN branch in the trained hybrid and
      re-measure. This is causal rather than correlational: if predictions
@@ -62,7 +57,7 @@ from model_utils import (load_split_graphs, make_phys_tensor, evaluate_model,
                          mcc_optimal_threshold, full_metrics, bootstrap_ci)
 from _05_model_import import GIACPNet, load_hybrid, N_PHYS
 
-banner("23", "CNN ablation")
+banner("23", "CNN-branch ablation")
 fig_style()
 require("graphs.pt", "split_clustered.csv")
 
@@ -227,7 +222,7 @@ sd_g = ast[ast.arm == "graph-only"].enrichment_sd.iloc[0]
 sd_h = ast[ast.arm == "hybrid"].enrichment_sd.iloc[0]
 ratio = sd_g / sd_h if sd_h > 0 else float("inf")
 print(f"\n  attention SD ratio (graph-only / hybrid): {ratio:.1f}x")
-print("  Reference: the graph-only arm SD 0.355 vs the hybrid arm SD 0.03-0.05 (~8-12x)")
+print("  (A higher ratio indicates sharper attention without the CNN branch.)")
 
 # ============================================ 3. BIOLOGICAL CONTRAST
 print("\n" + "=" * 64)
@@ -256,7 +251,7 @@ c_g = contrasts["graph-only"].abs().max()
 c_h = contrasts["hybrid"].abs().max()
 c_ratio = c_g / c_h if c_h > 0 else float("inf")
 print(f"\n  contrast ratio (graph-only / hybrid): {c_ratio:.1f}x")
-print("  graph-only vs hybrid reference: 0.876 / 0.026 = 34x")
+print("  (A higher ratio indicates a larger active/inactive contrast without the CNN branch.)")
 
 # ================================================ 4. BRANCH LESION
 print("\n" + "=" * 64)
@@ -304,7 +299,7 @@ out.to_csv(path("ablation_results.csv"), index=False)
 
 # ------------------------------------------------------------ verdict
 print("\n" + "=" * 64)
-print("VERDICT")
+print("VERDICT — CNN-BRANCH ABLATION")
 print("=" * 64)
 no_gain = (not np.isfinite(p_del)) or p_del >= 0.05
 sharper = ratio > 2.0 and c_ratio > 2.0
@@ -319,17 +314,20 @@ if no_gain and sharper:
     print(f"  Contrast : {c_ratio:.1f}x larger without the CNN branch")
     print(f"  Lesion   : removing it costs {auc_les-auc_full:+.4f} AUROC")
     print()
-    print("  Summary: adding the convolutional branch produced no significant")
-    print(f"  accuracy gain while reducing residue-attention spread {ratio:.0f}-fold")
-    print(f"  and the active/inactive contrast {c_ratio:.0f}-fold. Attention")
-    print("  pooling acts on the graph branch only, so the convolutional route")
-    print("  supplies a second, uninterpretable path to the prediction.")
+    print("  Sentence for the paper:")
+    print("    \"Adding a convolutional branch to the multi-relational")
+    print("     graph network changed no other component and produced no")
+    print("     significant accuracy gain, while reducing the spread of")
+    print(f"     residue attention {ratio:.0f}-fold and the active/inactive")
+    print(f"     contrast {c_ratio:.0f}-fold. Because attention pooling acts")
+    print("     on the graph branch only, the convolutional route supplies")
+    print("     a second, uninterpretable path to the prediction.\"")
 elif no_gain and not sharper:
     print("  PARTIALLY SUPPORTED. No accuracy gain from the CNN branch, but")
     print("  attention did not measurably flatten in this run. Report the")
-    print("  first half and drop the interpretability claim — do not")
-    print("  overstate it on the strength of the graph-only and hybrid arms, which differed in")
-    print("  four ways and cannot support the attribution.")
+    print("  accuracy result and do not make the interpretability claim")
+    print("  unless the attention sharpening is present in the controlled")
+    print("  comparison.")
 else:
     print("  NOT SUPPORTED as stated. The numbers above are the result;")
     print("  write them up as they are. A failed ablation reported honestly")
@@ -382,7 +380,7 @@ fig.tight_layout()
 savefig(fig, "plot_23_ablation", caption_n=len(te_g))
 
 print("\n" + "=" * 64)
-print("Step 23 complete.")
-print("  Output: ablation_results.csv")
+print("Step 23 complete — this is the paper's lead finding.")
+print("  DOWNLOAD ablation_results.csv now.")
 print("  Next: python check_status.py")
 print("=" * 64)

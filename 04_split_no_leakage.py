@@ -1,38 +1,38 @@
 """
 ========================================================================
-GI-ACPNet — Step 04: leakage-free splits (CD-HIT + StratifiedGroupKFold)
+GI-ACPNet - Step 04: homology-controlled splits (CD-HIT + StratifiedGroupKFold)
 ========================================================================
-This step is a contribution in its own right (the leakage-controlled split), and it is
-the reason our AUROC is ~0.89 while the field reports 0.97+.
+Builds the homology-controlled partition used for all reported results,
+and a conventional random partition for comparison.
 
-THE PROBLEM. ACP datasets are full of near-identical analogues — the same
-peptide with one substitution, or an N-terminal acetylation. Under a
-RANDOM split, analogue A lands in train and analogue A' lands in test.
-The model does not generalise to A'; it remembers A. The reported number
-measures memorisation.
+THE PROBLEM. ACP datasets contain many near-identical analogues, for
+example the same peptide with a single substitution. Under a RANDOM
+split, analogue A can land in train while analogue A' lands in test, so
+part of the measured test performance may reflect recall of a training
+neighbour rather than generalisation.
 
-THE FIX. Cluster at 80% sequence identity with CD-HIT, then split on
-CLUSTERS, never on sequences. Every member of a cluster goes to the same
-side. StratifiedGroupKFold keeps the positive fraction balanced across
-splits while respecting cluster boundaries.
+THE APPROACH. Cluster at the configured sequence identity with CD-HIT,
+then split on CLUSTERS rather than on sequences, so every member of a
+cluster is assigned to the same partition. StratifiedGroupKFold keeps
+the positive fraction balanced across partitions while respecting
+cluster boundaries.
 
-THE ASSERTIONS. At the end this script asserts zero cluster overlap
-between train/val/test and refuses to write the split if the assertion
-fails. An assertion that never fires still earns its place — it is what
-lets you tell a reviewer the splits are leakage-free without hedging.
+THE ASSERTIONS. The script asserts zero cluster overlap between
+train, val and test and refuses to write the split if any assertion
+fails.
 
-ALSO BUILDS THE RANDOM SPLIT for the clustered-vs-random comparison.
-The identical data is split a second time at random, saved separately as
-split_random.csv. Step 18 trains on both and reports both numbers. The
-gap between them is the measurement that reframes every competing result
-in the field:
+ALSO BUILDS A RANDOM SPLIT. The identical data is partitioned a second
+time at random, in the same proportions and without regard to sequence
+identity, and saved separately as split_random.csv. This supports the
+clustered-versus-random comparison reported in the manuscript, where the
+two partitions gave essentially equal performance (AUROC 0.9206 and
+0.9123). The script also records how many random-split test peptides
+share a cluster with training, which quantifies the leakage the random
+protocol admits irrespective of its effect on the score.
 
-    "The same model achieves AUROC 0.96 under random splitting and 0.89
-     under sequence-identity clustering; the difference quantifies the
-     memorisation of near-identical analogues that inflates commonly
-     reported ACP benchmark results."
-
-That sentence belongs in the ABSTRACT, not the limitations.
+Note that cluster-disjointness does not by itself constrain individual
+sequence pairs. The manuscript reports a direct pairwise identity audit
+of the resulting partitions.
 
 Inputs:  pepgnn_master.csv
 Outputs: cluster_map.csv, split_clustered.csv, split_random.csv,
@@ -67,8 +67,8 @@ if not shutil.which("cd-hit"):
     print("[STOP] cd-hit is not on PATH.")
     print("  Install it:  apt-get install -y cd-hit")
     print("           or: conda install -c bioconda cd-hit")
-    print("  Clustering is NOT optional — it is the basis of the")
-    print("  leakage-free claim. Do not substitute a random split here.")
+    print("  Clustering is required for the homology-controlled split.")
+    print("  Do not substitute a random split here.")
     sys.exit(1)
 
 fasta_in = path("all_peptides.fasta")
@@ -193,13 +193,13 @@ for name, d in [("train", train), ("val", val), ("test", test)]:
     print(f"    {name:5s} n={len(d):4d}  positive fraction "
           f"{d.is_positive.mean():.3f}  clusters={d.cluster.nunique()}")
 
-# -------------------------------------------- random split
+# --------------------------------------------------- random split
 print("\n" + "=" * 64)
-print("RANDOM SPLIT — for the clustered-vs-random comparison")
+print("RANDOM SPLIT - for the clustered-versus-random comparison")
 print("=" * 64)
 print("Identical data, identical proportions, split at random with no")
-print("regard for sequence identity. This is what most of the field does.")
-print("Step 18 reports both numbers side by side.\n")
+print("regard for sequence identity, as in conventional protocols.")
+print("Both partitions are evaluated and reported side by side.\n")
 
 r_rest, r_test = train_test_split(
     master, test_size=SPLIT_FRACS[2], stratify=master.is_positive,
@@ -222,9 +222,10 @@ leaked = sum(1 for c in r_test.cluster if c in rt_clusters)
 leak_frac = leaked / len(r_test)
 print(f"  random-split test peptides sharing a cluster with train:")
 print(f"    {leaked} / {len(r_test)}  ({leak_frac:.1%})")
-print("\n  That percentage IS the mechanism. Those test peptides have a")
-print("  near-identical twin in training, and the model can recall rather")
-print("  than generalise. Report this number alongside the AUROC gap.")
+print("\n  Those test peptides have a near-identical counterpart in the")
+print("  training partition, so the random protocol admits homology")
+print("  leakage. Whether that leakage changes the score is a separate")
+print("  question, measured by evaluating both partitions.")
 
 with open(path("split_leakage_summary.txt"), "w") as fh:
     fh.write(f"clustered_split_cluster_overlap=0\n")

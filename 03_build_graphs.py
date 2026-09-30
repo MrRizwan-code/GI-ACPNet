@@ -1,6 +1,6 @@
 """
 ========================================================================
-GI-ACPNet — Step 03: build ESM-2 contact graphs
+GI-ACPNet - Step 03: build ESM-2 contact graphs
 ========================================================================
 Turns each peptide sequence into a graph:
 
@@ -11,15 +11,18 @@ Turns each peptide sequence into a graph:
            inherent notion of sequence order once you start passing
            messages along contact edges.
 
-  EDGES    typed, which is the whole point of "multi-relational":
+  EDGES    typed, so that each relation is learned separately:
              type 0  backbone     i -> i+1
              type 1  local window |i-j| <= 3
              type 2  long-range   predicted contact prob > 0.5
                                   AND |i-j| >= 4
-           Type 2 is what a plain sequence model cannot see. Separating
-           the three types means RGCNConv learns different weights for
-           "next residue" and "folded-back contact", instead of blurring
-           them into one adjacency.
+           Type 2 is the relation a sequence-only model cannot see.
+           Separating the three types means RGCNConv learns different
+           weights for "next residue" and "folded-back contact" instead
+           of blurring them into one adjacency. Note that type-2 edges
+           are sparse on this dataset (see the summary printed at the
+           end of this script and the edge-type breakdown reported in
+           the manuscript).
 
 FIRST RUN DOWNLOADS ESM-2 (~2.5 GB for the 650M model). Run under tmux:
 
@@ -27,7 +30,7 @@ FIRST RUN DOWNLOADS ESM-2 (~2.5 GB for the 650M model). Run under tmux:
     python 03_build_graphs.py
     # detach with Ctrl-B then D; reattach with: tmux attach -t graphs
 
-Batch size 8 — deliberate. Contact-map extraction holds an L x L
+Batch size 8 is deliberate. Contact-map extraction holds an L x L
 attention tensor per sequence per layer, so memory scales badly with
 batch size even though the peptides are short. 8 fits comfortably in
 24 GB alongside the 650M model.
@@ -76,8 +79,7 @@ print("loading ESM-2 (first run downloads the weights, be patient)...")
 t0 = time.time()
 import esm
 
-model, alphabet = torch.hub.load("facebookresearch/esm:main", MODEL_NAME) \
-    if False else esm.pretrained.load_model_and_alphabet_hub(MODEL_NAME)
+model, alphabet = esm.pretrained.load_model_and_alphabet_hub(MODEL_NAME)
 batch_converter = alphabet.get_batch_converter()
 model = model.to(DEV).eval()
 print(f"loaded in {time.time() - t0:.1f}s\n")
@@ -256,7 +258,7 @@ if len(stats_df):
         print("      That is plausible for very short peptides but worth")
         print("      checking — if it is near 100%, the contact threshold")
         print("      (config.CONTACT_THRESHOLD) is too strict and the")
-        print("      multi-relational structure collapses to a chain.")
+        print("      relational structure collapses to a chain.")
 
 # ---------------------------------------------------------------- plot
 if len(stats_df):
@@ -285,6 +287,5 @@ print("\n" + "=" * 64)
 print("Step 03 complete. Saved graphs.pt")
 print("  Shards kept in graph_shards/ — delete them once you are")
 print("  confident graphs.pt is good, they are only for resuming.")
-print("  DOWNLOAD graphs.pt NOW if the box might be destroyed.")
 print("  Next: python 04_split_no_leakage.py")
 print("=" * 64)
