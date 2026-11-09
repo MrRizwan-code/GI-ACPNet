@@ -1,0 +1,2 @@
+comprehensiveness_topk,comprehensiveness_randomk,comprehensiveness_gap,wilcoxon_W,wilcoxon_p,sufficiency_topk,k_fraction,n_peptides,auc_deletion_gap
+-0.04580479860305786,-0.014056612737476826,-0.031748185865581036,1108.0,3.0028369471267885e-18,-0.04782768338918686,0.2,157,-0.04532314939127796

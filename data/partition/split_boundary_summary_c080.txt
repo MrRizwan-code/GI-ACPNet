@@ -1,0 +1,14 @@
+identity_boundary=0.8
+convention=identical_over_shorter_no_length_filter
+scoring=match1_mismatch-1_gap1
+components=475
+largest_component=127
+max_train_test_identity=0.7857
+violations=0
+verbatim_substrings=0
+train_n=470
+train_pos_frac=0.5511
+val_n=157
+val_pos_frac=0.5478
+test_n=157
+test_pos_frac=0.5541

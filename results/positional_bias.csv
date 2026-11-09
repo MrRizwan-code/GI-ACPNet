@@ -1,0 +1,7 @@
+region,class,mean_attention,n
+N-term,active,0.8134036432529071,476
+N-term,inactive,0.7668527669755549,562
+central,active,1.0541104077273293,475
+central,inactive,1.1207480605359057,560
+C-term,active,1.1325996121031647,476
+C-term,inactive,1.1128288930467598,562

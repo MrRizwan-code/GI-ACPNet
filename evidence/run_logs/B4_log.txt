@@ -1,0 +1,1357 @@
+
+==============================================================
+PHASE 0  guard against a repeat run
+==============================================================
+  graphs.pt present, CUDA available
+
+==============================================================
+PHASE 1  quarantine the mixed-state outputs
+==============================================================
+  moved 54 stale files to /root/autodl-tmp/giacpnet/quarantine_mixed_state_1744
+  (nothing deleted - kept for audit, excluded from the final package)
+
+==============================================================
+PHASE 2  install the sequence-disjoint partition
+==============================================================
+  split: {'train': 470, 'test': 157, 'val': 157}
+  positive fractions: {'train': 0.5511, 'val': 0.5478, 'test': 0.5541}
+  graphs.pt join verified for all 784 peptides
+
+==============================================================
+PHASE 3  re-verify the pairwise boundary
+==============================================================
+==============================================================================
+CROSS-PARTITION SEQUENCE-IDENTITY AUDIT
+==============================================================================
+  train n = 470   test n = 157   pairs aligned = 73,790
+
+  (a) identity/shorter, ratio>=0.8               >=80%:   0   >=90%:   0   =100%:   0   max 0.778  mean 0.349  median 0.333
+  (b) identity/shorter, unfiltered               >=80%:   0   >=90%:   0   =100%:   0   max 0.786  mean 0.505  median 0.500
+  (c) test-peptide coverage, unfiltered          >=80%:   0   >=90%:   0   =100%:   0   max 0.778  mean 0.382  median 0.353
+
+  (d) test peptides that are a VERBATIM SUBSTRING of a training peptide: 0
+==============================================================================
+
+GATE at 0.80:
+  violations under (a) filtered convention : 0
+  violations under (c) leakage coverage    : 0
+  verbatim substring containments          : 0
+
+  GATE PASSED - partition is sequence-disjoint under all three definitions.
+
+==============================================================
+PHASE 4  train GI-ACPNet (sweep + 5 seeds)
+==============================================================
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/autodl-tmp/giacpnet/work/06_train.py:122: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  tot += float(loss); nb += 1
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+================================================================
+GI-ACPNet — Step 06: depth sweep + 5-seed ensemble (clustered split)
+================================================================
+device: cuda
+graphs: train 470  val 157  test 157
+node feature dim: 1312
+
+================================================================
+PHASE 1 — DEPTH SWEEP (validation-selected, test untouched)
+================================================================
+  hidden  128  layers 1  val AUROC 0.9035  (13 epochs, 3s)
+  hidden  128  layers 2  val AUROC 0.8999  (12 epochs, 3s)
+  hidden  128  layers 3  val AUROC 0.8965  (13 epochs, 2s)
+  hidden  128  layers 4  val AUROC 0.8976  (14 epochs, 4s)
+  hidden  128  layers 5  val AUROC 0.9032  (14 epochs, 5s)
+  hidden  128  layers 6  val AUROC 0.8952  (12 epochs, 4s)
+  hidden  256  layers 1  val AUROC 0.9027  (13 epochs, 2s)
+  hidden  256  layers 2  val AUROC 0.8947  (17 epochs, 3s)
+  hidden  256  layers 3  val AUROC 0.8993  (20 epochs, 6s)
+  hidden  256  layers 4  val AUROC 0.8898  (13 epochs, 4s)
+  hidden  256  layers 5  val AUROC 0.8886  (12 epochs, 5s)
+  hidden  256  layers 6  val AUROC 0.9040  (12 epochs, 6s)
+
+  sweep took 0.8 min
+
+  SELECTED: hidden=256, layers=6 (val AUROC 0.9040)
+
+================================================================
+PHASE 2 — 5-SEED ENSEMBLE (uniform average)
+================================================================
+      epoch   1  loss 0.5473  val AUROC 0.8672
+      epoch   5  loss 0.2986  val AUROC 0.8913
+      epoch  10  loss 0.2825  val AUROC 0.8908
+      early stop at epoch 12 (best 0.9040)
+    seed 13: val AUROC 0.9040 (6s)  -> model_seed13.pt
+      epoch   1  loss 0.6094  val AUROC 0.8565
+      epoch   5  loss 0.3566  val AUROC 0.8777
+      epoch  10  loss 0.2844  val AUROC 0.8942
+      early stop at epoch 13 (best 0.9006)
+    seed 42: val AUROC 0.9006 (6s)  -> model_seed42.pt
+      epoch   1  loss 0.5985  val AUROC 0.8510
+      epoch   5  loss 0.2930  val AUROC 0.8877
+      epoch  10  loss 0.2375  val AUROC 0.8886
+      epoch  15  loss 0.2061  val AUROC 0.8872
+      epoch  20  loss 0.1863  val AUROC 0.8806
+      epoch  25  loss 0.0799  val AUROC 0.8808
+      epoch  30  loss 0.1222  val AUROC 0.9060
+      epoch  35  loss 0.0681  val AUROC 0.8909
+      epoch  40  loss 0.0594  val AUROC 0.9032
+      epoch  45  loss 0.0616  val AUROC 0.8885
+      early stop at epoch 49 (best 0.9065)
+    seed 77: val AUROC 0.9065 (22s)  -> model_seed77.pt
+      epoch   1  loss 0.6240  val AUROC 0.8261
+      epoch   5  loss 0.3282  val AUROC 0.8917
+      epoch  10  loss 0.3369  val AUROC 0.8844
+      early stop at epoch 12 (best 0.8980)
+    seed 101: val AUROC 0.8980 (6s)  -> model_seed101.pt
+      epoch   1  loss 0.5987  val AUROC 0.8593
+      epoch   5  loss 0.3096  val AUROC 0.8873
+      epoch  10  loss 0.2541  val AUROC 0.8850
+      early stop at epoch 12 (best 0.9098)
+    seed 202: val AUROC 0.9098 (5s)  -> model_seed202.pt
+
+================================================================
+VALIDATION RESULTS (test set still untouched)
+================================================================
+  seed   13   val AUROC 0.9040
+  seed   42   val AUROC 0.9006
+  seed   77   val AUROC 0.9065
+  seed  101   val AUROC 0.8980
+  seed  202   val AUROC 0.9098
+  seed spread   0.0118
+  ENSEMBLE      val AUROC 0.9098  AUPRC 0.9172
+
+  Seed spread 0.0118 — compare to the gap between models
+  in step 18. If spread exceeds that gap, ranking differences are
+  noise and must not be claimed as performance differences.
+  saved plot_06_sweep_and_ensemble.png + plot_06_sweep_and_ensemble.pdf   [caption must state n = 157]
+
+================================================================
+Step 06 complete (clustered split).
+  DOWNLOAD the model_seed*.pt files now.
+  Next: python 06_train.py --split random   (for Lever 1)
+  Then: python 07_evaluate.py               (opens test ONCE)
+================================================================
+
+==============================================================
+PHASE 5  evaluate on the locked test set
+==============================================================
+================================================================
+GI-ACPNet — Step 07: locked test evaluation (clustered split)
+================================================================
+test set: 157 peptides (87 positive)
+threshold: 0.2300 (MCC-optimal on VALIDATION, val MCC 0.6915)
+  This threshold is now FIXED. It is not re-tuned on test.
+
+  seed   13  test AUROC 0.8599  F1 0.6892  MCC 0.4521
+  seed   42  test AUROC 0.8695  F1 0.8298  MCC 0.5894
+  seed   77  test AUROC 0.8259  F1 0.7000  MCC 0.3994
+  seed  101  test AUROC 0.8532  F1 0.7407  MCC 0.4730
+  seed  202  test AUROC 0.8473  F1 0.7205  MCC 0.4362
+
+================================================================
+GI-ACPNet ENSEMBLE — LOCKED TEST RESULTS (clustered split)
+================================================================
+  n = 157 (87 positive, 70 negative)
+  models in ensemble : 5 (uniform average)
+  threshold          : 0.2300 (validation-derived)
+
+  AUROC      0.8606   95% CI [0.7979, 0.9123]
+  AUPRC      0.8928   95% CI [0.8381, 0.9371]
+  Accuracy   0.7580
+  Precision  0.7816
+  Recall     0.7816
+  F1         0.7816
+  MCC        0.5102
+
+  (2000 bootstrap resamples)
+  seed spread (test AUROC): 0.0435
+
+  Run A reference: AUROC 0.893 [0.840-0.939], F1 0.881, MCC 0.695
+  difference from reference: -0.0324
+  saved plot_07_roc_pr.png + plot_07_roc_pr.pdf   [caption must state n = 157]
+
+================================================================
+Step 07 complete. TEST SET NOW LOCKED.
+  DOWNLOAD test_metrics.csv and test_predictions.csv now.
+  Next: python 17_train_baselines.py
+================================================================
+
+==============================================================
+PHASE 6  train the eleven baselines
+==============================================================
+================================================================
+GI-ACPNet — Step 17: eleven baselines (identical features and splits)
+================================================================
+features: 1320-dim (1312 mean-pooled + 8 physicochemical)
+train 470  val 157  test 157
+
+classical ML:
+  LogReg         AUROC 0.8314  F1 0.7892  MCC 0.4946  (thr 0.09)
+  SVM            AUROC 0.8650  F1 0.8316  MCC 0.5914  (thr 0.32)
+  KNN            AUROC 0.8721  F1 0.7805  MCC 0.5468  (thr 0.43)
+  RandomForest   AUROC 0.8772  F1 0.8485  MCC 0.6332  (thr 0.30)
+  ExtraTrees     AUROC 0.8856  F1 0.8587  MCC 0.6658  (thr 0.40)
+  LightGBM       AUROC 0.8892  F1 0.8542  MCC 0.6484  (thr 0.01)
+  CatBoost       AUROC 0.8931  F1 0.8360  MCC 0.6038  (thr 0.24)
+
+deep learning:
+  ANN            AUROC 0.8716  F1 0.7654  MCC 0.5244  (thr 0.52)
+  DNN            AUROC 0.8713  F1 0.7595  MCC 0.5318  (thr 0.66)
+  CNN            AUROC 0.8806  F1 0.7500  MCC 0.5458  (thr 0.69)
+  BiLSTM         AUROC 0.8921  F1 0.8199  MCC 0.6416  (thr 0.70)
+
+================================================================
+RANKING BY TEST AUROC (n=157)
+================================================================
+   1. CatBoost       ML           0.8931
+   2. BiLSTM         DL           0.8921
+   3. LightGBM       ML           0.8892
+   4. ExtraTrees     ML           0.8856
+   5. CNN            DL           0.8806
+   6. RandomForest   ML           0.8772
+   7. KNN            ML           0.8721
+   8. ANN            DL           0.8716
+   9. DNN            DL           0.8713
+  10. SVM            ML           0.8650
+  11. GI-ACPNet      GNN (ours)   0.8606  <-- ours
+  12. LogReg         ML           0.8314
+
+  GI-ACPNet ranks 11 of 12; twelve families span 0.0617 AUROC.
+  Ordering is NOT performance. Step 18 tests whether any of these
+  gaps is statistically distinguishable. In Run A, none was.
+  saved plot_17_baseline_bars.png + plot_17_baseline_bars.pdf   [caption must state n = 157]
+
+================================================================
+Step 17 complete. Next: python 18_compare_stats.py
+================================================================
+
+==============================================================
+PHASE 7  DeLong + Holm comparison
+==============================================================
+================================================================
+GI-ACPNet — Step 18: DeLong + Holm comparison
+================================================================
+self-verification before running the real comparison:
+  [ok] DeLong AUC matches sklearn to 9 dp across 5 random trials
+  [ok] patched variance branch raises on identical columns
+  [ok] Holm correction check: (0.0243, 0.0246) over 11 comparisons -> 0.2673, 0.2673  (expected 0.2673)
+
+================================================================
+PAIRWISE DeLong: GI-ACPNet vs each baseline (n=157)
+================================================================
+  baseline          ours    base    delta    p_raw   p_holm  sig
+  CatBoost        0.8606  0.8931  -0.0325   0.0319   0.3510  no
+  ExtraTrees      0.8606  0.8856  -0.0250   0.0389   0.3887  no
+  BiLSTM          0.8606  0.8921  -0.0315   0.0535   0.4814  no
+  LightGBM        0.8606  0.8892  -0.0286   0.0804   0.6432  no
+  CNN             0.8606  0.8806  -0.0200   0.1341   0.9384  no
+  LogReg          0.8606  0.8314  +0.0292   0.1400   0.9384  no
+  RandomForest    0.8606  0.8772  -0.0166   0.1739   0.9384  no
+  ANN             0.8606  0.8716  -0.0110   0.3894   1.0000  no
+  DNN             0.8606  0.8713  -0.0107   0.3959   1.0000  no
+  KNN             0.8606  0.8721  -0.0115   0.5294   1.0000  no
+  SVM             0.8606  0.8650  -0.0044   0.7124   1.0000  no
+
+================================================================
+INTERPRETATION
+================================================================
+  ZERO significant differences after Holm correction.
+  Smallest raw p = 0.0319 (CatBoost) -> Holm 0.3510
+
+  Supported statement: GI-ACPNet matches the competitive
+  baselines on this benchmark. Do NOT claim that it outperforms
+  them, and do not claim it beats N of 11 on point estimate,
+  which is an ordering rather than a performance difference.
+  Twelve model families spanning 0.018 AUROC is evidence that
+  the ceiling is the DATASET (784 peptides), not the model.
+
+================================================================
+CLUSTERED VERSUS RANDOM SPLIT COMPARISON
+================================================================
+  [skipped] test_metrics_random.csv not found.
+  To produce the clustered-vs-random comparison, run:
+      python 06_train.py --split random
+      python 07_evaluate.py --split random
+      python 18_compare_stats.py
+Traceback (most recent call last):
+  File "/root/autodl-tmp/giacpnet/work/18_compare_stats.py", line 325, in <module>
+    ax.errorbar(met.auroc, ypos,
+  File "/root/miniconda3/lib/python3.12/site-packages/matplotlib/__init__.py", line 1473, in inner
+    return func(
+           ^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/matplotlib/axes/_axes.py", line 3765, in errorbar
+    line = mlines.Line2D(indep_masked, indep_masked,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/matplotlib/lines.py", line 376, in __init__
+    self.set_color(color)
+  File "/root/miniconda3/lib/python3.12/site-packages/matplotlib/lines.py", line 1066, in set_color
+    mcolors._check_color_like(color=color)
+  File "/root/miniconda3/lib/python3.12/site-packages/matplotlib/colors.py", line 246, in _check_color_like
+    raise ValueError(
+ValueError: ['#999999', '#0072B2', '#999999', '#999999', '#999999', '#999999', '#999999', '#999999', '#999999', '#999999', '#999999', '#999999'] is not a valid value for color: supported inputs are (r, g, b) and (r, g, b, a) 0-1 float tuples; '#rrggbb', '#rrggbbaa', '#rgb', '#rgba' strings; named color strings; string reprs of 0-1 floats for grayscale values; 'C0', 'C1', ... strings for colors of the color cycle; and pairs combining one of the above with an alpha value
+[warn] PHASE 7  DeLong + Holm comparison FAILED - continuing
+
+==============================================================
+PHASE 8  attention maps
+==============================================================
+================================================================
+GI-ACPNet — Step 08: attention interpretation (graph arm)
+================================================================
+averaging attention over 5 seeds: [13, 42, 77, 101, 202]
+
+saved residue_attention.csv (3111 residues)
+
+================================================================
+PER-RESIDUE ATTENTION ENRICHMENT (1.0 = uniform, no preference)
+================================================================
+  aa    enrich      n  hydropathy  charge
+  F      1.194    125         2.8     0.0
+  N      1.158     87        -3.5     0.0
+  C      1.141    132         2.5     0.0
+  H      1.120     43        -3.2     0.1
+  A      1.112    262         1.8     0.0
+  T      1.097    130        -0.7     0.0
+  Y      1.087     86        -1.3     0.0
+  I      1.042    155         4.5     0.0
+  P      1.018    169        -1.6     0.0
+  Q      1.009    100        -3.5     0.0
+  V      1.008    186         4.2     0.0
+  G      0.955    270        -0.4     0.0
+  M      0.949     45         1.9     0.0
+  W      0.946     68        -0.9     0.0
+  L      0.943    332         3.8     0.0
+  D      0.940     57        -3.5    -1.0
+  K      0.938    293        -3.9     1.0
+  E      0.928     72        -3.5    -1.0
+  S      0.905    137        -0.8     0.0
+  R      0.872    362        -4.5     1.0
+
+  range 0.872-1.194 (span 0.322), SD 0.095
+
+  [!] ATTENTION IS NEAR-UNIFORM.
+      SD 0.095, range 0.322. The model is spreading
+      attention almost evenly, so residue-level interpretation
+      is NOT supported for this arm. Reported values: the
+      graph-only arm has enrichment range 0.878 and the hybrid
+      arm 0.186.
+      Flat attention on the GRAPH arm is unexpected — check
+      the depth selected in step 06. Deep stacks oversmooth.
+
+================================================================
+ACTIVE MINUS INACTIVE CONTRAST - input to the biological analysis
+================================================================
+  aa    active  inactive  contrast
+  Y      1.169     0.956    +0.213
+  T      1.197     1.055    +0.143
+  F      1.250     1.113    +0.137
+  C      1.198     1.084    +0.114
+  E      1.018     0.907    +0.112
+  A      1.173     1.077    +0.096
+  ...
+  I      1.016     1.076    -0.060
+  D      0.890     0.965    -0.075
+  H      1.054     1.143    -0.089
+  Q      0.946     1.037    -0.091
+  P      0.928     1.050    -0.123
+  R      0.797     0.958    -0.161
+
+  max |contrast| : 0.213
+  The contrast is descriptive. Which residues survive
+  significance testing with FDR correction is decided in step 20.
+  saved plot_08_aa_importance.png + plot_08_aa_importance.pdf   [caption must state n = 157]
+  saved plot_08_attention_top_peptides.png + plot_08_attention_top_peptides.pdf   [caption must state n = 6]
+
+================================================================
+Step 08 complete.
+  The table above is DESCRIPTIVE. No chemical-group claim is made
+  here; step 20 tests it with Mann-Whitney and FDR correction.
+  Next: python 19_faithfulness.py
+================================================================
+
+==============================================================
+PHASE 9  attention faithfulness
+==============================================================
+================================================================
+GI-ACPNet — Step 19: attention faithfulness (novel point 2)
+================================================================
+mask value: training-set mean node feature (1312-dim), not zeros
+
+ensemble: 5 models
+baseline mean predicted probability: 0.4251
+
+================================================================
+DELETION CURVES
+================================================================
+    frac     top-k  random-k  bottom-k      gap
+     0.0    0.4251    0.4251    0.4251  +0.0000
+     0.1    0.4470    0.4266    0.4200  -0.0204
+     0.2    0.4724    0.4290    0.4128  -0.0434
+     0.3    0.4720    0.4270    0.3887  -0.0450
+     0.4    0.4642    0.4316    0.3662  -0.0326
+     0.5    0.4555    0.4271    0.3508  -0.0283
+     0.6    0.4451    0.4211    0.3348  -0.0240
+     0.7    0.4332    0.4080    0.3194  -0.0252
+     0.8    0.4323    0.4023    0.3202  -0.0300
+     0.9    0.4343    0.4124    0.3481  -0.0218
+     1.0    0.4271    0.4271    0.4271  +0.0000
+
+================================================================
+COMPREHENSIVENESS AND SUFFICIENCY (top 20% of residues)
+================================================================
+  comprehensiveness (top-k removed)    : -0.0473
+  comprehensiveness (random-k removed) : +0.0035
+  difference                           : -0.0508
+  Wilcoxon signed-rank                 : W=2417, p=2.50e-10
+  sufficiency (only top-k kept)        : +0.1049
+    (sufficiency near 0 means the top residues alone nearly
+     reproduce the prediction — that is the good direction)
+
+================================================================
+VERDICT
+================================================================
+  ATTENTION IS NOT DEMONSTRABLY FAITHFUL on this test set.
+  top-k drop -0.0473 vs random-k 0.0035, p = 2.50e-10
+
+  Report this honestly. A negative faithfulness result is
+  publishable and is far better than asserting interpretability
+  that does not survive testing — but it does mean the
+  residue-level biological claims in step 20 lose their support,
+  and the paper should say so rather than proceeding as if not.
+  saved plot_19_faithfulness.png + plot_19_faithfulness.pdf   [caption must state n = 157]
+
+================================================================
+Step 19 complete. Next: python 20_biology.py
+================================================================
+
+==============================================================
+PHASE 10 biological signal
+==============================================================
+Traceback (most recent call last):
+  File "/root/autodl-tmp/giacpnet/work/20_biology.py", line 55, in <module>
+    from statsmodels.stats.multitest import multipletests
+ModuleNotFoundError: No module named 'statsmodels'
+[warn] PHASE 10 biological signal FAILED - continuing
+
+==============================================================
+PHASE 11 predictive uncertainty
+==============================================================
+================================================================
+GI-ACPNet — Step 21: conformal prediction + ensemble disagreement
+================================================================
+calibration (validation): 157 peptides
+test                    : 157 peptides
+
+================================================================
+SPLIT-CONFORMAL PREDICTION
+================================================================
+
+  alpha = 0.05  (target coverage 95%)
+    empirical coverage : 0.9682  OK
+    qhat               : 0.8935
+    mean set size      : 1.682
+    singletons (actionable) : 31.8%
+    doubletons (ambiguous)  : 68.2%
+    empty (out of distribution): 0.0%
+
+  alpha = 0.10  (target coverage 90%)
+    empirical coverage : 0.9363  OK
+    qhat               : 0.8562
+    mean set size      : 1.401
+    singletons (actionable) : 59.9%
+    doubletons (ambiguous)  : 40.1%
+    empty (out of distribution): 0.0%
+
+  alpha = 0.20  (target coverage 80%)
+    empirical coverage : 0.7134  <-- below target
+    qhat               : 0.5250
+    mean set size      : 1.038
+    singletons (actionable) : 96.2%
+    doubletons (ambiguous)  : 3.8%
+    empty (out of distribution): 0.0%
+
+  Interpretation for the paper:
+    Only 60% of test peptides receive a singleton set.
+    The model is honestly uncertain about the majority. That is a
+    quantified statement about the dataset ceiling (novel point 6),
+    not a defect — a model that returned confident singletons at
+    this n would be overconfident, not better.
+
+================================================================
+ENSEMBLE DISAGREEMENT
+================================================================
+  seeds in ensemble           : 5
+  mean per-peptide SD         : 0.1332
+  mean per-peptide range      : 0.3551
+  Spearman(disagreement, error): rho=+0.686, p=3.558e-23
+
+  Ensemble disagreement PREDICTS error. It is a usable
+  free uncertainty signal: peptides where the five seeds
+  disagree are the ones the model gets wrong.
+
+  mean |error|, top-quartile disagreement : 0.5442
+  mean |error|, rest                      : 0.2426
+  saved plot_21_uncertainty.png + plot_21_uncertainty.pdf   [caption must state n = 157]
+
+================================================================
+Step 21 complete. Next: python 22_external.py
+================================================================
+
+==============================================================
+PHASE 12 hybrid CNN variant
+==============================================================
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/autodl-tmp/giacpnet/work/06b_train_hybrid.py:101: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  tot += float(loss); nb += 1
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+/root/miniconda3/lib/python3.12/site-packages/torch_geometric/warnings.py:11: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+================================================================
+GI-ACPNet — Step 06b: train hybrid arm (Option C)
+================================================================
+inherited config: hidden=256, layers=6
+  (deliberately NOT re-swept — a second difference between the
+   arms would destroy the ablation)
+
+    seed 13 epoch   1  loss 0.5809  val AUROC 0.8610
+    seed 13 epoch   5  loss 0.2868  val AUROC 0.8973
+    seed 13 epoch  10  loss 0.2162  val AUROC 0.8849
+  seed 13: val AUROC 0.9057 (6s)
+    seed 42 epoch   1  loss 0.6124  val AUROC 0.8536
+    seed 42 epoch   5  loss 0.3861  val AUROC 0.8839
+    seed 42 epoch  10  loss 0.2079  val AUROC 0.8827
+  seed 42: val AUROC 0.8906 (4s)
+    seed 77 epoch   1  loss 0.6016  val AUROC 0.8636
+    seed 77 epoch   5  loss 0.3039  val AUROC 0.8890
+    seed 77 epoch  10  loss 0.1956  val AUROC 0.8890
+  seed 77: val AUROC 0.8968 (6s)
+    seed 101 epoch   1  loss 0.5921  val AUROC 0.8709
+    seed 101 epoch   5  loss 0.3174  val AUROC 0.8878
+    seed 101 epoch  10  loss 0.1824  val AUROC 0.8741
+  seed 101: val AUROC 0.8962 (6s)
+    seed 202 epoch   1  loss 0.5511  val AUROC 0.8790
+    seed 202 epoch   5  loss 0.2941  val AUROC 0.8759
+    seed 202 epoch  10  loss 0.1865  val AUROC 0.8827
+  seed 202: val AUROC 0.8949 (6s)
+
+================================================================
+HYBRID VALIDATION RESULTS
+================================================================
+  seed   13  val AUROC 0.9057
+  seed   42  val AUROC 0.8906
+  seed   77  val AUROC 0.8968
+  seed  101  val AUROC 0.8962
+  seed  202  val AUROC 0.8949
+  ENSEMBLE   val AUROC 0.8981  AUPRC 0.8901
+
+================================================================
+BRANCH WEIGHT DISTRIBUTION — the Option C mechanism
+================================================================
+  graph_mean         0.282 ± 0.001
+  graph_attention    0.282 ± 0.001
+  graph_max          0.282 ± 0.001
+  cnn                0.145 ± 0.001
+  phys               0.009 ± 0.000
+
+  graph branches total : 0.846
+  CNN branch           : 0.145
+  Run B reference: CNN 0.44, graph 0.28, physicochemical 0.28
+  saved plot_06b_branch_weights.png + plot_06b_branch_weights.pdf   [caption must state n = 5]
+
+================================================================
+Step 06b complete. Next: python 23_ablation.py
+================================================================
+
+==============================================================
+PHASE 13 ablations: CNN branch + edge strip
+==============================================================
+================================================================
+GI-ACPNet — Step 23: CNN-branch ablation
+================================================================
+test set: 157 peptides (87 positive)
+
+  graph-only   5 seed(s) loaded
+  hybrid       5 seed(s) loaded
+
+================================================================
+1. ACCURACY — does the CNN branch buy anything?
+================================================================
+  graph-only   AUROC 0.8606 [0.7979, 0.9123]  F1 0.7816  MCC 0.5102
+  hybrid       AUROC 0.8721 [0.8124, 0.9226]  F1 0.8542  MCC 0.6484
+
+  DeLong graph-only vs hybrid: delta AUROC -0.0115, z=-1.177, p=0.2391
+  NO significant accuracy difference. The CNN branch buys
+  nothing — which is half the claim.
+
+================================================================
+2. ATTENTION SHARPNESS — what does the CNN branch cost?
+================================================================
+  graph-only   range 0.872-1.194 (span 0.322), SD 0.093, entropy 0.9814
+  hybrid       range 0.938-1.060 (span 0.121), SD 0.033, entropy 0.9944
+
+  attention SD ratio (graph-only / hybrid): 2.8x
+  (A higher ratio indicates sharper attention without the CNN branch.)
+
+================================================================
+3. BIOLOGICAL CONTRAST — the interpretability collapse
+================================================================
+  graph-only   max |contrast| 0.2130
+      Y: +0.2130
+      R: -0.1605
+      T: +0.1428
+  hybrid       max |contrast| 0.1037
+      S: +0.1037
+      T: +0.0978
+      R: -0.0922
+
+  contrast ratio (graph-only / hybrid): 2.1x
+  (A higher ratio indicates a larger active/inactive contrast without the CNN branch.)
+
+================================================================
+4. BRANCH LESION — causal test of redundancy
+================================================================
+Zero the CNN branch in the trained hybrid and re-predict. If the
+predictions barely move, the branch was carrying REDUNDANT evidence
+while still flattening attention — the worst possible trade.
+
+  hybrid AUROC, CNN branch intact : 0.8721
+  hybrid AUROC, CNN branch zeroed : 0.8655
+  AUROC change                    : -0.0066
+  mean |probability shift|        : 0.0286
+
+  Removing the CNN branch changes accuracy negligibly. It was
+  redundant. Yet its presence during training flattened graph
+  attention — the model learned to rely on a route that bypasses
+  the interpretability channel, and the cost persists even though
+  the benefit does not.
+
+================================================================
+VERDICT — CNN-BRANCH ABLATION
+================================================================
+  SUPPORTED, on one controlled variable.
+
+  Accuracy: graph-only 0.8606 vs hybrid 0.8721, DeLong p = 0.2391
+            -> the CNN branch buys no accuracy
+  Attention: 2.8x sharper without the CNN branch
+  Contrast : 2.1x larger without the CNN branch
+  Lesion   : removing it costs -0.0066 AUROC
+
+  Sentence for the paper:
+    "Adding a convolutional branch to the multi-relational
+     graph network changed no other component and produced no
+     significant accuracy gain, while reducing the spread of
+     residue attention 3-fold and the active/inactive
+     contrast 2-fold. Because attention pooling acts
+     on the graph branch only, the convolutional route supplies
+     a second, uninterpretable path to the prediction."
+  saved plot_23_ablation.png + plot_23_ablation.pdf   [caption must state n = 157]
+
+================================================================
+Step 23 complete — this is the paper's lead finding.
+  DOWNLOAD ablation_results.csv now.
+  Next: python check_status.py
+================================================================
+
+==============================================================
+PHASE 14  RESULT
+==============================================================
+  control, ORIGINAL split (B1)        : 0.9158
+  earlier run, new split (superseded) : 0.8862
+  THIS CLEAN RUN, new split           : 0.8606
+
+  CHANGE ATTRIBUTABLE TO LEAKAGE CONTROL: -0.0552
+
+  PARITY: baselines significantly different after Holm: 0
+    parity holds
+
+  ABLATION (ablation_results.csv):
+       auroc    auprc  accuracy  precision   recall       f1      mcc  threshold        arm   ci_low  ci_high   n  delong_p_between_arms  attention_sd_ratio  contrast_ratio  lesion_auroc_change
+    0.860591 0.892834  0.757962   0.781609 0.781609 0.781609 0.510181      0.230 graph-only 0.797916 0.912261 157               0.239107            2.828584        2.054044            -0.006568
+    0.872085 0.883446  0.821656   0.780952 0.942529 0.854167 0.648411      0.335     hybrid 0.812393 0.922565 157               0.239107            2.828584        2.054044            -0.006568
+
+  FAITHFULNESS (faithfulness_summary.csv):
+     comprehensiveness_topk  comprehensiveness_randomk  comprehensiveness_gap  wilcoxon_W   wilcoxon_p  sufficiency_topk  k_fraction  n_peptides  auc_deletion_gap
+                  -0.047327                   0.003463               -0.05079      2417.0 2.499775e-10          0.104932         0.2         157         -0.027077
+
+  CONFORMAL (conformal_coverage.csv):
+     alpha  target_coverage  empirical_coverage     qhat  mean_set_size  frac_singleton  frac_doubleton  frac_empty  n_test
+      0.05             0.95            0.968153 0.893483       1.681529        0.318471        0.681529         0.0     157
+      0.10             0.90            0.936306 0.856189       1.401274        0.598726        0.401274         0.0     157
+      0.20             0.80            0.713376 0.525036       1.038217        0.961783        0.038217         0.0     157
+
+  ATTENTION STATS (ablation_attention_stats.csv):
+           arm  enrichment_min  enrichment_max  enrichment_range  enrichment_sd  mean_normalised_entropy
+    graph-only        0.872173        1.194297          0.322124       0.092548                 0.981353
+        hybrid        0.938458        1.059683          0.121225       0.032719                 0.994419
+
+==============================================================
+PHASE 15  package
+==============================================================
+  completed:
+    ok    PHASE 3  re-verify the pairwise boundary
+    ok    PHASE 4  train GI-ACPNet (sweep + 5 seeds)
+    ok    PHASE 5  evaluate on the locked test set
+    ok    PHASE 6  train the eleven baselines
+    ok    PHASE 8  attention maps
+    ok    PHASE 9  attention faithfulness
+    ok    PHASE 11 predictive uncertainty
+    ok    PHASE 12 hybrid CNN variant
+    ok    PHASE 13 ablations: CNN branch + edge strip
+  failed:
+    FAIL  PHASE 7  DeLong + Holm comparison
+    FAIL  PHASE 10 biological signal
+
+  final results : /root/autodl-tmp/giacpnet/B4_FINAL_RESULTS
+  package       : /root/autodl-tmp/giacpnet/R2_FINAL_20261106_1749.tar.gz  (119M)
+
+  DOWNLOAD THE PACKAGE from the JupyterLab file browser.
+  B4 is now marked complete and will refuse to run again.

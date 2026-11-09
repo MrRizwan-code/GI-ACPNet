@@ -1,0 +1,40 @@
+================================================================
+GI-ACPNet — Step 07: locked test evaluation (clustered split)
+================================================================
+test set: 157 peptides (87 positive)
+threshold: 0.3100 (MCC-optimal on VALIDATION, val MCC 0.6568)
+  This threshold is now FIXED. It is not re-tuned on test.
+
+  seed   13  test AUROC 0.8637  F1 0.8200  MCC 0.5530
+  seed   42  test AUROC 0.8949  F1 0.8343  MCC 0.6257
+  seed   77  test AUROC 0.8776  F1 0.8352  MCC 0.6123
+  seed  101  test AUROC 0.8749  F1 0.8298  MCC 0.5894
+  seed  202  test AUROC 0.8908  F1 0.8438  MCC 0.6212
+
+================================================================
+GI-ACPNet ENSEMBLE — LOCKED TEST RESULTS (clustered split)
+================================================================
+  n = 157 (87 positive, 70 negative)
+  models in ensemble : 5 (uniform average)
+  threshold          : 0.3100 (validation-derived)
+
+  AUROC      0.8854   95% CI [0.8300, 0.9326]
+  AUPRC      0.9082   95% CI [0.8527, 0.9522]
+  Accuracy   0.8089
+  Precision  0.7714
+  Recall     0.9310
+  F1         0.8438
+  MCC        0.6212
+
+  (2000 bootstrap resamples)
+  seed spread (test AUROC): 0.0312
+
+  Run A reference: AUROC 0.893 [0.840-0.939], F1 0.881, MCC 0.695
+  difference from reference: -0.0076
+  saved plot_07_roc_pr.png + plot_07_roc_pr.pdf   [caption must state n = 157]
+
+================================================================
+Step 07 complete. TEST SET NOW LOCKED.
+  DOWNLOAD test_metrics.csv and test_predictions.csv now.
+  Next: python 17_train_baselines.py
+================================================================

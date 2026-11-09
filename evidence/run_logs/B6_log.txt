@@ -1,0 +1,65 @@
+
+==============================================================
+PHASE 0  guard
+==============================================================
+  sequence-disjoint partition confirmed: {'train': 470, 'test': 157, 'val': 157}
+  B5_FINAL present (primary result preserved; this script never writes to it)
+
+==============================================================
+PHASE 1  re-assert the fixed architecture
+==============================================================
+hidden,n_layers,val_auroc,epochs,seconds
+128,3,0.9000000000000000,13,0.0
+  seeds remain 13, 42, 77, 101, 202 - the only varying factor is GPU kernel non-determinism
+
+==============================================================
+PHASE 2.1  replicate 1 of 4
+==============================================================
+  replicate 1: ensemble AUROC 0.8854   per-seed mean 0.8804 (sd 0.0126)
+
+==============================================================
+PHASE 2.2  replicate 2 of 4
+==============================================================
+  replicate 2: ensemble AUROC 0.8854   per-seed mean 0.8808 (sd 0.0133)
+
+==============================================================
+PHASE 2.3  replicate 3 of 4
+==============================================================
+  replicate 3: ensemble AUROC 0.8852   per-seed mean 0.8813 (sd 0.0133)
+
+==============================================================
+PHASE 2.4  replicate 4 of 4
+==============================================================
+  replicate 4: ensemble AUROC 0.8900   per-seed mean 0.8852 (sd 0.0143)
+
+==============================================================
+PHASE 3  RESULT - all runs reported, none selected
+==============================================================
+  run                         ensemble AUROC
+  -------------------------------------------
+  B5 (PRIMARY, reported)              0.8860
+  rep1                                0.8854
+  rep2                                0.8854
+  rep3                                0.8852
+  rep4                                0.8900
+  -------------------------------------------
+  mean                                0.8864
+  standard deviation                  0.0020
+  range                               0.0048
+
+  For comparison:
+    within-run seed spread (B5)            ~0.04
+    spread under AUTOMATIC architecture     0.0256  (0.8862 vs 0.8606)
+    spread here, architecture FIXED         0.0048
+
+  If this is small, the fixed architecture has removed the instability
+  and the reported 0.8860 is reproducible. If it is large, that is the
+  finding and it must be stated in the manuscript.
+
+  THE REPORTED RESULT REMAINS THE B5 RUN. Nothing here replaces it.
+
+==============================================================
+B6 COMPLETE
+==============================================================
+  replicates saved in /root/autodl-tmp/giacpnet/B6_REPLICATES (every run kept)
+  add this folder to the deposit - it documents the reproducibility check
